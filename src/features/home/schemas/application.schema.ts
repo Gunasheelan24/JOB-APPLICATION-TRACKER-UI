@@ -21,7 +21,7 @@ export const createApplicationSchema = z.object({
     .max(2048, "Job URL is too long")
     .optional()
     .or(z.literal("")),
-  location: z.string().trim().max(150, "Location is too long").optional,
+  location: z.string().trim().max(150, "Location is too long"),
   workMode: z.enum(workModeOptions.map(({ value }) => value)),
   jobType: z.enum(jobTypeOptions.map(({ value }) => value)),
   status: z.enum(applicationStatusOptions.map(({ value }) => value)),

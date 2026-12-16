@@ -1,17 +1,26 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import SideBar from "./components/SideBar";
 import Header from "./components/Header";
 import Application from "./components/Application";
+import { useMediaQuery } from "react-responsive";
 
 const HomePage: React.FC = () => {
+  const isDesktop = useMediaQuery({ minWidth: 768 });
+  const [isActive, setIsActive] = useState(false);
+
+  useEffect(() => {
+    setIsActive(() => (isDesktop ? true : false));
+  }, [isDesktop]);
   return (
     <main className="flex h-screen">
-      <aside className="w-56">
-        <SideBar />
+      <aside
+        className={`w-56 bg-white z-10 h-full ${isActive ? "block" : "hidden"} ${isDesktop ? "" : "fixed"}`}
+      >
+        <SideBar setIsActive={setIsActive} isActive={isActive} />
       </aside>
 
       <section className="w-screen">
-        <Header />
+        <Header setIsActive={setIsActive} />
         <Application />
       </section>
     </main>
