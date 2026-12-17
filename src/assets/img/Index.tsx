@@ -1,2 +1,3 @@
 export { default as logo } from "./logo-applyflow.png";
 export { default as sideBar } from "./bars-solid.png";
+export { default as pendingApplicaitonMetric } from "./hourglass.png";

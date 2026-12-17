@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import SideBar from "./components/SideBar";
+// import Application from "./components/Application";
+import ViewApplication from "./components/view-application";
 import Header from "./components/Header";
-import Application from "./components/Application";
 import { useMediaQuery } from "react-responsive";
 
 const HomePage: React.FC = () => {
@@ -21,7 +22,8 @@ const HomePage: React.FC = () => {
 
       <section className="w-screen">
         <Header setIsActive={setIsActive} />
-        <Application />
+        {/* <Application /> */}
+        <ViewApplication />
       </section>
     </main>
   );
