@@ -1,6 +1,6 @@
 import React from "react";
 import { BriefcaseBusiness, Check, ChevronRight } from "lucide-react";
-import CreateApplication from "./Create-Application";
+import CreateApplication from "./create-application";
 
 const Application: React.FC = () => {
   const tipsToCreateApplication = [

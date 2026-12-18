@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import SideBar from "./components/SideBar";
+import SideBar from "./components/side-bar";
 // import Application from "./components/Application";
 import ViewApplication from "./components/view-application";
 import Header from "./components/Header";

@@ -19,6 +19,7 @@ import {
 } from "../../../components/ui/select";
 import type { searchApplicationType } from "../schemas/application.schema";
 import ApplicationCard from "./application-card";
+import ApplicationTable from "./application-table";
 
 const ViewApplication: React.FC = () => {
   const { register, control, handleSubmit } = useForm<searchApplicationType>({
@@ -122,6 +123,10 @@ const ViewApplication: React.FC = () => {
             </Button>
           </ButtonGroup>
         </div>
+      </section>
+
+      <section className="mt-5">
+        <ApplicationTable />
       </section>
     </main>
   );
