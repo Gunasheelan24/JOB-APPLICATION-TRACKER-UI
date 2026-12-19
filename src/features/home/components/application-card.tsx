@@ -35,11 +35,11 @@ const ApplicationCard: React.FC = () => {
     },
   ];
   return (
-    <main className="grid grid-cols-5 gap-2">
+    <main className="grid sm:grid-col-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2">
       {applicationMetric.map(({ id, icon, label, count }) => (
         <section
           key={id}
-          className="p-4 rounded-md flex items-center gap-5 shadow border"
+          className="bg-white p-4 rounded-md flex items-center gap-5 shadow border"
         >
           <div className="p-2 rounded">
             <h1>{icon}</h1>

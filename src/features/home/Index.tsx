@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import SideBar from "./components/side-bar";
-// import Application from "./components/Application";
-import ViewApplication from "./components/view-application";
-import Header from "./components/Header";
+import Header from "./components/header";
+import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
+import { Outlet } from "react-router-dom";
 
 const HomePage: React.FC = () => {
   const isDesktop = useMediaQuery({ minWidth: 768 });
@@ -13,17 +13,23 @@ const HomePage: React.FC = () => {
     setIsActive(() => (isDesktop ? true : false));
   }, [isDesktop]);
   return (
-    <main className="flex h-screen">
+    <main className="flex h-dvh overflow-hidden">
       <aside
-        className={`w-56 bg-white z-10 h-full ${isActive ? "block" : "hidden"} ${isDesktop ? "" : "fixed"}`}
+        className={`w-56 shrink-0 bg-white z-10 h-full
+      ${isActive ? "block" : "hidden"}
+      ${isDesktop ? "" : "fixed inset-y-0 left-0"}`}
       >
         <SideBar setIsActive={setIsActive} isActive={isActive} />
       </aside>
 
-      <section className="w-screen">
-        <Header setIsActive={setIsActive} />
-        {/* <Application /> */}
-        <ViewApplication />
+      <section className="flex flex-1 min-w-0 flex-col overflow-hidden">
+        <div className="shrink-0">
+          <Header setIsActive={setIsActive} />
+        </div>
+
+        <div className="flex-1 min-h-0 overflow-auto bg-[#f9f6f3]">
+          <Outlet />
+        </div>
       </section>
     </main>
   );

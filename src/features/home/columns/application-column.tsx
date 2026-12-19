@@ -1,10 +1,13 @@
 import dayJs from "dayjs";
-import { tableFeatures } from "@tanstack/react-table";
+import CustomBadge from "../../../components/custom-ui/custom-badge";
+import { Badge } from "../../../components/ui/badge";
+import { rowPaginationFeature, tableFeatures } from "@tanstack/react-table";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { ApplicationFormValues } from "../types/Index";
-import { Badge } from "../../../components/ui/badge";
 
-export const applicationTableFeatures = tableFeatures({});
+export const applicationTableFeatures = tableFeatures({
+  rowPaginationFeature: rowPaginationFeature,
+});
 
 export const applicationTablecolumns: Array<
   ColumnDef<typeof applicationTableFeatures, ApplicationFormValues>
@@ -15,7 +18,7 @@ export const applicationTablecolumns: Array<
   },
   {
     accessorKey: "jobTitle",
-    header: "Role",
+    header: "Job Title",
   },
   {
     accessorKey: "location",
@@ -38,15 +41,20 @@ export const applicationTablecolumns: Array<
   {
     accessorKey: "status",
     header: "Status",
+    cell: ({ row }) => <CustomBadge status={row.original.status} />,
   },
   {
     accessorKey: "appliedOn",
     header: "Applied On",
     cell: ({ row }) => {
-      const appliedDate = dayJs(row.original.appliedOn).format(
-        "MM/DD/YYYY h:mm A",
+      const appliedDate = dayJs(row.original.appliedOn).format("DD/MM/YYYY");
+      const appliedTime = dayJs(row.original.appliedOn).format("h:mm A");
+      return (
+        <div className="text-center">
+          <p>{appliedDate}</p>
+          <p>{appliedTime}</p>
+        </div>
       );
-      return <p>{appliedDate}</p>;
     },
   },
   {

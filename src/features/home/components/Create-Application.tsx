@@ -21,6 +21,7 @@ import {
   workModeOptions,
 } from "../constants/application.constants";
 import type { ApplicationFormValues } from "../types/Index";
+import { Link } from "react-router-dom";
 
 const CreateApplication: React.FC = () => {
   const { handleSubmit, register, control, formState } =
@@ -244,7 +245,9 @@ const CreateApplication: React.FC = () => {
         <hr className="mt-5" />
 
         <main className="flex items-center justify-end gap-3 mt-5 [&>button]:py-5">
-          <Button variant="outline">Cancel</Button>
+          <Link to="/ApplyFlow/application">
+            <Button variant="outline">Cancel</Button>
+          </Link>
           <Button variant="secondary" className="text-white" type="submit">
             Add Application
           </Button>
