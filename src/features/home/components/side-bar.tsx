@@ -25,7 +25,7 @@ const SideBar: React.FC<SideBarProps> = ({ isActive, setIsActive }) => {
   const sideBarContent = [
     {
       id: 0,
-      path: "/ApplyFlow",
+      path: "/ApplyFlow/Dashboard",
       label: "Dashboard",
       icons: <House size={19} />,
     },

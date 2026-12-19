@@ -2,13 +2,12 @@ import React from "react";
 import ApplicationCard from "./application-card";
 import ApplicationTable from "./application-table";
 import EmptyApplication from "./empty-application";
-import { Plus, SquareKanban, Table } from "lucide-react";
+import SectionHeader from "./section-header";
 import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
 import { Controller, useForm } from "react-hook-form";
 import { applicationStatusOptions } from "../constants/application.constants";
 import { ButtonGroup } from "../../../components/ui/button-group";
-import { Link } from "react-router-dom";
 import {
   Select,
   SelectContent,
@@ -18,6 +17,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../components/ui/select";
+import {
+  CalendarDays,
+  Clock,
+  Layers,
+  ListTodo,
+  CircleX,
+  Trophy,
+  SquareKanban,
+  Table,
+} from "lucide-react";
 import type { searchApplicationType } from "../schemas/application.schema";
 import type { ApplicationFormValues } from "../types/Index";
 
@@ -146,25 +155,57 @@ const ViewApplication: React.FC = () => {
       notes: "",
     },
   ];
+
+  const applicationMetric = [
+    {
+      id: 0,
+      icon: <Layers className="size-5 text-blue-600" />,
+      label: "Total Applications",
+      bgColor: "bg-[#e5f5ec]",
+      count: 24,
+    },
+    {
+      id: 1,
+      icon: <Clock className="size-5 text-green-600" />,
+      label: "In Progress",
+      bgColor: "bg-[#fff4db]",
+      count: 12,
+    },
+    {
+      id: 2,
+      icon: <ListTodo className="size-5 text-blue-600" />,
+      label: "Shortlisted",
+      bgColor: "bg-[#e8efff]",
+      count: 5,
+    },
+    {
+      id: 3,
+      icon: <CalendarDays className="size-5 text-blue-600" />,
+      label: "Interviews",
+      bgColor: "bg-[#e8efff]",
+      count: 6,
+    },
+    {
+      id: 4,
+      icon: <Trophy className="size-5 text-green-500" />,
+      label: "Offers Received",
+      bgColor: "bg-[#dcfce7]",
+      count: 2,
+    },
+    {
+      id: 5,
+      icon: <CircleX className="size-5 text-red-500" />,
+      label: "Rejected",
+      bgColor: "bg-[#feecec]",
+      count: 8,
+    },
+  ];
   return (
     <main className="flex-1 min-h-0 overflow-auto p-4 pt-5">
-      <section className="flex items-center justify-between">
-        <div>
-          <h1 className="font-semibold text-xl">App Applications</h1>
-          <h5 className="text-sm text-muted-foreground mt-1">
-            Track and manage all your job application in one place
-          </h5>
-        </div>
-        <Link className="flex items-center" to="/ApplyFlow/add-application">
-          <Button
-            variant="outline"
-            className="bg-secondary text-white hover:bg-blue-500 hover:text-white py-5"
-          >
-            <Plus />
-            Add Application
-          </Button>
-        </Link>
-      </section>
+      <SectionHeader
+        title="App Applications"
+        label="Track and manage all your job application in one place"
+      />
 
       {!applicationsTableData.length ? (
         <div>
@@ -173,10 +214,15 @@ const ViewApplication: React.FC = () => {
       ) : (
         <>
           <section className="mt-5 h-full">
-            <ApplicationCard />
+            <ApplicationCard
+              parentClassName={
+                "grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2"
+              }
+              applicationMetric={applicationMetric}
+            />
           </section>
 
-          <section className="flex justify-between mt-5 bg-w rounded-t-md shadow-sm border items-center p-3">
+          <section className="flex justify-between mt-5 bg-w rounded-t-md shadow-sm border border-b-0 items-center p-3 bg-white">
             <div>
               <form
                 onSubmit={handleSubmit(handleSearch)}

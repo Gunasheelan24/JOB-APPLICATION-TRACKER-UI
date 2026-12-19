@@ -1,6 +1,6 @@
 import React from "react";
-import { BriefcaseBusiness, Check, ChevronRight } from "lucide-react";
 import CreateApplication from "./create-application";
+import { BriefcaseBusiness, Check, ChevronRight } from "lucide-react";
 
 const Application: React.FC = () => {
   const tipsToCreateApplication = [
@@ -27,7 +27,7 @@ const Application: React.FC = () => {
       <main className="flex pe-4 flex-col-reverse xl:flex-row md:gap-3 md:pe-0">
         <CreateApplication />
 
-        <section className="pt-5 flex-1 border p-4 rounded-xl mt-5 h-fit">
+        <section className="pt-5 flex-1 border p-4 rounded-xl mt-2 h-fit bg-white">
           <div className="size-12 flex items-center justify-center rounded-lg bg-sidebar-active text-black">
             <BriefcaseBusiness className="size-5 stroke-2 shrink-0" />
           </div>

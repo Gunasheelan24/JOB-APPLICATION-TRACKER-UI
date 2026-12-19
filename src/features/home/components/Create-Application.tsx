@@ -45,7 +45,7 @@ const CreateApplication: React.FC = () => {
   };
 
   return (
-    <section className="pt-5 xl:w-[70%] border p-4 rounded-xl mt-5">
+    <section className="pt-5 xl:w-[70%] border p-4 rounded-xl mt-2 bg-white">
       <h5 className="font-semibold text-xl">Job Details</h5>
       <form onSubmit={handleSubmit(createApplicationSubmit)}>
         <main className="flex flex-wrap md:flex-nowrap sm:gap-4 w-full">
@@ -53,7 +53,7 @@ const CreateApplication: React.FC = () => {
             id="Company"
             type="text"
             placeholder="e.g., Google"
-            className="mt-2 flex-1"
+            className="mt-2 flex-1 py-5"
             labelText="Company"
             labelClass="mt-5"
             parentClass="w-full"
@@ -64,7 +64,7 @@ const CreateApplication: React.FC = () => {
             placeholder="e.g., Software Engineer"
             labelText="Role/Job Title"
             type="text"
-            className="mt-2 flex-1"
+            className="mt-2 flex-1 py-5"
             labelClass="mt-5"
             parentClass="w-full"
             {...register("jobTitle")}
@@ -77,7 +77,7 @@ const CreateApplication: React.FC = () => {
             id="jobLink"
             placeholder="https://..."
             labelText="Job Link"
-            className="mt-2 flex-1"
+            className="mt-2 flex-1 py-5"
             labelClass="mt-5"
             parentClass="md:w-1/2 w-full"
             {...register("jobLink")}
@@ -87,7 +87,7 @@ const CreateApplication: React.FC = () => {
             id="Location"
             placeholder="e.g., Chennai, India"
             labelText="Location"
-            className="mt-2 flex-1"
+            className="mt-2 flex-1 py-5"
             labelClass="mt-5"
             parentClass="md:w-1/2 w-full"
             {...register("location")}
@@ -112,7 +112,7 @@ const CreateApplication: React.FC = () => {
                 >
                   <SelectTrigger
                     id="workMode"
-                    className="w-full"
+                    className="w-full py-5"
                     ref={field.ref}
                     onBlur={field.onBlur}
                     aria-invalid={fieldState.invalid}
@@ -151,7 +151,7 @@ const CreateApplication: React.FC = () => {
                   onValueChange={field.onChange}
                 >
                   <SelectTrigger
-                    className="w-full"
+                    className="w-full py-5"
                     ref={field.ref}
                     onBlur={field.onBlur}
                     aria-invalid={fieldState.invalid}
@@ -193,7 +193,7 @@ const CreateApplication: React.FC = () => {
                   onValueChange={field.onChange}
                 >
                   <SelectTrigger
-                    className="w-full"
+                    className="w-full py-5"
                     onBlur={field.onBlur}
                     ref={field.ref}
                     aria-invalid={fieldState.invalid}
@@ -220,7 +220,7 @@ const CreateApplication: React.FC = () => {
             <CustomInput
               type="date"
               id="appliedOn"
-              className="mt-2 flex-1"
+              className="mt-2 flex-1 py-5"
               labelText="Applied On"
               labelClass="mt-5"
               parentClass=""
@@ -244,7 +244,7 @@ const CreateApplication: React.FC = () => {
 
         <hr className="mt-5" />
 
-        <main className="flex items-center justify-end gap-3 mt-5 [&>button]:py-5">
+        <main className="flex items-center justify-end gap-3 mt-2 [&>button]:py-5">
           <Link to="/ApplyFlow/application">
             <Button variant="outline">Cancel</Button>
           </Link>

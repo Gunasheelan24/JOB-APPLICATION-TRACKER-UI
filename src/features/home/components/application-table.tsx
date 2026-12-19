@@ -43,7 +43,7 @@ const ApplicationTable: React.FC<ApplicationTableProps> = ({
   return (
     <main>
       <section>
-        <Table className="border sm:min-w-[40%] md:min-w-[70%] overflow-auto">
+        <Table className="border sm:min-w-[40%] md:min-w-[70%] overflow-auto bg-white">
           <TableHeader>
             {applicationTable.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
