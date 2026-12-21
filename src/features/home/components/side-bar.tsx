@@ -49,12 +49,6 @@ const SideBar: React.FC<SideBarProps> = ({ isActive, setIsActive }) => {
     },
     {
       id: 4,
-      path: "",
-      label: "Analytics",
-      icons: <ChartNoAxesColumn size={19} />,
-    },
-    {
-      id: 5,
       path: "/settings",
       label: "Settings",
       icons: <Settings size={19} />,

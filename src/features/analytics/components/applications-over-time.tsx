@@ -1,5 +1,5 @@
 import React from "react";
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Input } from "../../../components/ui/input";
 import { barChartData } from "../constants/analytics.constants";
 import {
@@ -18,14 +18,14 @@ import {
 
 const ApplicationsOverTime: React.FC = () => {
   const chartConfig = {
-    desktop: {
-      label: "Desktop",
-      color: "var(--chart-1)",
+    count: {
+      label: "Application",
+      color: "#d14702",
     },
   } satisfies ChartConfig;
   return (
     <>
-      <Card>
+      <Card className="h-full">
         <CardHeader className="flex justify-between items-center">
           <div>
             <CardTitle>Bar Chart</CardTitle>
@@ -38,18 +38,32 @@ const ApplicationsOverTime: React.FC = () => {
           <ChartContainer config={chartConfig}>
             <BarChart accessibilityLayer data={barChartData}>
               <CartesianGrid vertical={false} />
+
               <XAxis
-                dataKey="month"
-                tickLine={true}
-                tickMargin={10}
+                dataKey="day"
+                tickLine={false}
+                tickMargin={5}
                 axisLine={false}
-                tickFormatter={(value) => value.slice(0, 3)}
               />
+
+              <YAxis
+                tickLine={false}
+                axisLine={false}
+                allowDecimals={false}
+                domain={[0, 25]}
+              />
+
               <ChartTooltip
                 cursor={false}
                 content={<ChartTooltipContent hideLabel />}
               />
-              <Bar dataKey="desktop" fill="var(--color-desktop)" radius={8} />
+
+              <Bar
+                dataKey="count"
+                fill="var(--color-count)"
+                radius={7}
+                barSize={40}
+              />
             </BarChart>
           </ChartContainer>
         </CardContent>
