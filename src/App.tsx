@@ -1,11 +1,9 @@
 import React from "react";
+import { RouterProvider } from "react-router-dom";
+import browserRouter from "./app/routes";
 
 const App: React.FC = () => {
-  return (
-    <main>
-      <section></section>
-    </main>
-  );
+  return <RouterProvider router={browserRouter} />;
 };
 
 export default App;

@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, type Dispatch, type SetStateAction } from "react";
 import { logo } from "../../../assets/img/Index";
 import { Progress } from "../../../components/ui/progress";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import {
   Bell,
   CalendarCheck2,
@@ -10,21 +11,27 @@ import {
   Layers,
   Settings,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const SideBar: React.FC = () => {
+interface SideBarProps {
+  setIsActive: Dispatch<SetStateAction<boolean>>;
+  isActive: boolean;
+}
+
+const SideBar: React.FC<SideBarProps> = ({ isActive, setIsActive }) => {
   const [activeTab, setActiveTab] = useState<number>(0);
   const [progress] = useState(1);
 
   const sideBarContent = [
     {
       id: 0,
-      path: "/dashboard",
+      path: "/ApplyFlow/Dashboard",
       label: "Dashboard",
       icons: <House size={19} />,
     },
     {
       id: 1,
-      path: "/Application",
+      path: "/ApplyFlow/application",
       label: "Applications",
       icons: <Layers size={19} />,
     },
@@ -56,25 +63,40 @@ const SideBar: React.FC = () => {
 
   return (
     <aside className="flex h-full flex-col w-56 shrink-0 border-r relative pt-4">
-      <section className="flex gap-1 items-center justify-center">
-        <img
-          src={logo}
-          alt="ApplyFlow-logo"
-          className="size-6 object-contain"
-        />
-        <h2 className="font-bold font-sans text-[1.1rem] mt-1">ApplyFlow</h2>
+      <section className="flex items-center ps-7 pe-4 justify-between md:ps-0 md:px-0 md:justify-center relative">
+        {isActive ? (
+          <PanelLeftClose
+            className="size-6 mt-1 block md:hidden"
+            onClick={() => setIsActive(false)}
+          />
+        ) : (
+          <PanelLeftOpen
+            className="size-6 mt-1 block md:hidden"
+            onClick={() => setIsActive(true)}
+          />
+        )}
+
+        <div className="flex items-center gap-1 select-none">
+          <img
+            src={logo}
+            alt="ApplyFlow-logo"
+            className="size-6 object-contain"
+          />
+          <h2 className="font-bold font-sans text-[1.1rem] mt-1">ApplyFlow</h2>
+        </div>
       </section>
 
       <section className="pt-5">
         <ul className="flex flex-col px-3.5">
-          {sideBarContent.map(({ id, label, icons }) => (
-            <li
-              key={id}
-              onClick={() => setActiveTab(id)}
-              className={`flex items-center gap-3.5 px-8 py-2 mt-3 rounded-xl font-sans font-normal text-[0.9rem] cursor-pointer hover:bg-sidebar-active-hover ${activeTab == id && "bg-sidebar-active font-semibold"}`}
-            >
-              {icons}
-              <span>{label}</span>
+          {sideBarContent.map(({ id, label, icons, path }) => (
+            <li key={id} onClick={() => setActiveTab(id)}>
+              <Link
+                to={path}
+                className={`flex items-center gap-3.5 px-8 py-2 mt-3 rounded-xl font-sans font-normal text-[0.9rem] cursor-pointer hover:bg-sidebar-active-hover ${activeTab == id && "bg-sidebar-active font-semibold"}`}
+              >
+                {icons}
+                <span>{label}</span>
+              </Link>
             </li>
           ))}
         </ul>

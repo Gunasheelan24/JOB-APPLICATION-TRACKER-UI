@@ -14,7 +14,6 @@ export const workModeOptions = [
 ] as const;
 
 export const applicationStatusOptions = [
-  { label: "Saved", value: "SAVED" },
   { label: "Applied", value: "APPLIED" },
   { label: "Under Review", value: "UNDER_REVIEW" },
   { label: "Shortlisted", value: "SHORTLISTED" },
