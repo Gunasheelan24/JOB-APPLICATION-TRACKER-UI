@@ -1,0 +1,77 @@
+import dayjs from "dayjs";
+import type { InterviewTableTypes } from "../types/interview-table.types";
+
+export const interviewData: InterviewTableTypes[] = [
+  {
+    company: "Google",
+    jobTitle: "Software Engineer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(2, "day").toDate(),
+    interviewRound: "HR",
+    interviewMode: "VIDEO",
+  },
+  {
+    company: "Microsoft",
+    jobTitle: "Full Stack Developer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(5, "day").toDate(),
+    interviewRound: "SCREENING",
+    interviewMode: "IN_PERSON",
+  },
+  {
+    company: "Zoho",
+    jobTitle: "Node.js Developer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(6, "day").toDate(),
+    interviewRound: "ASSESSMENT",
+    interviewMode: "ONLINE",
+  },
+  {
+    company: "Razorpay",
+    jobTitle: "Backend Engineer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(9, "day").toDate(),
+    interviewRound: "MANAGERIAL",
+    interviewMode: "IN_PERSON",
+  },
+  {
+    company: "Amazon",
+    jobTitle: "Software Development",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(8, "day").toDate(),
+    interviewRound: "TECHNICAL",
+    interviewMode: "VIDEO",
+  },
+  {
+    company: "Freshworks",
+    jobTitle: "Frontend Developer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(2, "day").toDate(),
+    interviewRound: "SCREENING",
+    interviewMode: "PHONE",
+  },
+  {
+    company: "Flipkart",
+    jobTitle: "React Developer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(3, "day").toDate(),
+    interviewRound: "ASSESSMENT",
+    interviewMode: "ONLINE",
+  },
+  {
+    company: "Atlassian",
+    jobTitle: "Full Stack Engineer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(5, "day").toDate(),
+    interviewRound: "TECHNICAL",
+    interviewMode: "VIDEO",
+  },
+  {
+    company: "Swiggy",
+    jobTitle: "Backend Developer",
+    status: "INTERVIEW_SCHEDULED",
+    scheduledAt: dayjs().add(7, "day").toDate(),
+    interviewRound: "MANAGERIAL",
+    interviewMode: "IN_PERSON",
+  },
+];

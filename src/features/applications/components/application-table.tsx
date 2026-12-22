@@ -6,11 +6,11 @@ import {
 } from "../columns/application-column";
 import {
   Table,
-  TableBody,
-  TableCell,
-  TableHead,
   TableHeader,
+  TableHead,
+  TableBody,
   TableRow,
+  TableCell,
 } from "../../../components/ui/table";
 import type { ApplicationFormValues } from "../types/Index";
 import CustomPagination from "../../../components/custom-ui/custom-pagination";

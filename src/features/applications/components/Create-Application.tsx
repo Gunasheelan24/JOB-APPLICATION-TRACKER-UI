@@ -1,11 +1,13 @@
 import React from "react";
-import CustomInput from "../../../components/custom-ui/Custom-Input";
+import CustomInput from "../../../components/custom-ui/custom-input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "../../../components/ui/label";
+import { Link } from "react-router-dom";
 import { Textarea } from "../../../components/ui/textarea";
 import { Button } from "../../../components/ui/button";
 import { Controller, useForm } from "react-hook-form";
 import { createApplicationSchema } from "../schemas/application.schema";
+import { applicationStatusOptions, jobTypeOptions, workModeOptions } from "../constants/application.constants";
 import {
   Select,
   SelectContent,
@@ -15,30 +17,23 @@ import {
   SelectValue,
   SelectItem,
 } from "../../../components/ui/select";
-import {
-  applicationStatusOptions,
-  jobTypeOptions,
-  workModeOptions,
-} from "../constants/application.constants";
 import type { ApplicationFormValues } from "../types/Index";
-import { Link } from "react-router-dom";
 
 const CreateApplication: React.FC = () => {
-  const { handleSubmit, register, control, formState } =
-    useForm<ApplicationFormValues>({
-      defaultValues: {
-        company: "",
-        jobTitle: "",
-        jobLink: "",
-        location: "",
-        workMode: "ONSITE",
-        jobType: "FULLTIME",
-        status: "APPLIED",
-        appliedOn: new Date(),
-        notes: "",
-      },
-      resolver: zodResolver(createApplicationSchema),
-    });
+  const { handleSubmit, register, control, formState } = useForm<ApplicationFormValues>({
+    defaultValues: {
+      company: "",
+      jobTitle: "",
+      jobLink: "",
+      location: "",
+      workMode: "ONSITE",
+      jobType: "FULLTIME",
+      status: "APPLIED",
+      appliedOn: new Date(),
+      notes: "",
+    },
+    resolver: zodResolver(createApplicationSchema),
+  });
 
   const createApplicationSubmit = (data: ApplicationFormValues) => {
     console.log(data, formState);
@@ -144,12 +139,7 @@ const CreateApplication: React.FC = () => {
               name="jobType"
               control={control}
               render={({ field, fieldState }) => (
-                <Select
-                  items={jobTypeOptions}
-                  name="jobType"
-                  value={field.value}
-                  onValueChange={field.onChange}
-                >
+                <Select items={jobTypeOptions} name="jobType" value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger
                     className="w-full py-5"
                     ref={field.ref}
