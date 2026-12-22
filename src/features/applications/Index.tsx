@@ -1,6 +1,6 @@
 import React from "react";
 import SideBar from "./components/side-bar";
-import Header from "./components/header";
+import Header from "./components/Header";
 import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import { Outlet } from "react-router-dom";
@@ -19,7 +19,7 @@ const HomePage: React.FC = () => {
       ${isActive ? "block" : "hidden"}
       ${isDesktop ? "" : "fixed inset-y-0 left-0"}`}
       >
-        <SideBar setIsActive={setIsActive} isActive={isActive} />
+        <SideBar setIsSideBarOpen={setIsActive} isSideBarOpen={isActive} />
       </aside>
 
       <section className="flex flex-1 min-w-0 flex-col overflow-hidden">

@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "../../../components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Badge } from "../../../components/ui/badge";
 import { Calendar, CalendarClock, Clock, Video } from "lucide-react";
 import { googleIcon } from "../../../assets/img/Index";
@@ -14,13 +8,10 @@ import { Button } from "../../../components/ui/button";
 const InterviewCard: React.FC = () => {
   return (
     <>
-      <Card className="h-full">
+      <Card className="h-full max-[1066px]:w-full bg-white">
         <CardHeader className="flex items-center justify-between">
           <CardTitle>
-            <Badge
-              variant="outline"
-              className="[&>svg]:!size-5 px-3 py-5 rounded-xl"
-            >
+            <Badge variant="outline" className="[&>svg]:!size-5 px-3 py-5 rounded-xl">
               <CalendarClock />
             </Badge>
           </CardTitle>
@@ -35,11 +26,7 @@ const InterviewCard: React.FC = () => {
 
           <main className="flex items-center gap-4 mt-3">
             <section>
-              <img
-                src={googleIcon}
-                alt="company-logo"
-                className="w-6 object-contain"
-              />
+              <img src={googleIcon} alt="company-logo" className="w-6 object-contain" />
             </section>
             <section>
               <h2 className="font-bold">Google</h2>

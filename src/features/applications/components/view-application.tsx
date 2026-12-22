@@ -17,16 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../components/ui/select";
-import {
-  CalendarDays,
-  Clock,
-  Layers,
-  ListTodo,
-  CircleX,
-  Trophy,
-  SquareKanban,
-  Table,
-} from "lucide-react";
+import { CalendarDays, Clock, Layers, ListTodo, CircleX, Trophy, SquareKanban, Table } from "lucide-react";
 import type { searchApplicationType } from "../schemas/application.schema";
 import type { ApplicationFormValues } from "../types/Index";
 
@@ -167,7 +158,7 @@ const ViewApplication: React.FC = () => {
     {
       id: 1,
       icon: <Clock className="size-5 text-green-600" />,
-      label: "In Progress",
+      label: "Applied",
       bgColor: "bg-[#fff4db]",
       count: 12,
     },
@@ -180,32 +171,29 @@ const ViewApplication: React.FC = () => {
     },
     {
       id: 3,
+      icon: <CircleX className="size-5 text-red-500" />,
+      label: "Rejected",
+      bgColor: "bg-[#feecec]",
+      count: 8,
+    },
+    {
+      id: 4,
       icon: <CalendarDays className="size-5 text-blue-600" />,
       label: "Interviews",
       bgColor: "bg-[#e8efff]",
       count: 6,
     },
     {
-      id: 4,
+      id: 5,
       icon: <Trophy className="size-5 text-green-500" />,
       label: "Offers Received",
       bgColor: "bg-[#dcfce7]",
       count: 2,
     },
-    {
-      id: 5,
-      icon: <CircleX className="size-5 text-red-500" />,
-      label: "Rejected",
-      bgColor: "bg-[#feecec]",
-      count: 8,
-    },
   ];
   return (
     <main className="flex-1 min-h-0 overflow-auto p-4 pt-5">
-      <SectionHeader
-        title="App Applications"
-        label="Track and manage all your job application in one place"
-      />
+      <SectionHeader title="APPLICATIONS" label="Track and manage all your job application in one place" />
 
       {!applicationsTableData.length ? (
         <div>
@@ -215,19 +203,14 @@ const ViewApplication: React.FC = () => {
         <>
           <section className="mt-5 h-full">
             <ApplicationCard
-              parentClassName={
-                "grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2"
-              }
+              parentClassName={"grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2"}
               applicationMetric={applicationMetric}
             />
           </section>
 
           <section className="flex justify-between mt-5 bg-w rounded-t-md shadow-sm border border-b-0 items-center p-3 bg-white">
             <div>
-              <form
-                onSubmit={handleSubmit(handleSearch)}
-                className="flex items-center flex-wrap  gap-2"
-              >
+              <form onSubmit={handleSubmit(handleSearch)} className="flex items-center flex-wrap  gap-2">
                 <Input
                   type="text"
                   placeholder="Search application"
@@ -286,11 +269,7 @@ const ViewApplication: React.FC = () => {
                   <Table />
                   Table
                 </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="py-5 w-24 !rounded-xl !border"
-                >
+                <Button variant="outline" size="sm" className="py-5 w-24 !rounded-xl !border">
                   <SquareKanban className="stroke-2" />
                   Kanban
                 </Button>

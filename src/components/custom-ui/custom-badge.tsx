@@ -1,6 +1,6 @@
 import { Badge } from "../ui/badge";
 import type { ComponentProps } from "react";
-import type { ApplicationFormValues } from "../../features/home/types/Index";
+import type { ApplicationFormValues } from "../../features/applications/types/Index";
 
 const statusColor: Record<ApplicationFormValues["status"], string> = {
   APPLIED: "bg-blue-50 text-blue-700",

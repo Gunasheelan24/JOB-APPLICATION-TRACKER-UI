@@ -1,4 +1,4 @@
-import type { ApplicationFormValues } from "../../home/types/Index";
+import type { ApplicationFormValues } from "../../applications/types/Index";
 
 export type DashboardTableType = Pick<
   ApplicationFormValues,
