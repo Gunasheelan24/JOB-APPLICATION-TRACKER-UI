@@ -34,13 +34,13 @@ const SideBar: React.FC<SideBarProps> = ({ isSideBarOpen, setIsSideBarOpen }) =>
     },
     {
       id: 3,
-      path: "/reminders",
+      path: "reminder",
       label: "Reminders",
       icons: <Bell size={19} />,
     },
     {
       id: 4,
-      path: "/settings",
+      path: "settings",
       label: "Settings",
       icons: <Settings size={19} />,
     },
