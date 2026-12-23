@@ -42,7 +42,7 @@ const Dashboard: React.FC = () => {
   ];
   return (
     <main className="p-4 pt-5">
-      <SectionHeader title="DASHBOARD" label="Track, manage, and analyze your job applications in one place." />
+      <SectionHeader title="Analytics" label="Track, manage, and analyze your job applications in one place." />
 
       <section className="mt-4">
         <ApplicationCard

@@ -193,7 +193,7 @@ const ViewApplication: React.FC = () => {
   ];
   return (
     <main className="flex-1 min-h-0 overflow-auto p-4 pt-5">
-      <SectionHeader title="APPLICATIONS" label="Track and manage all your job application in one place" />
+      <SectionHeader title="Home" label="Track and manage all your job application in one place" />
 
       {!applicationsTableData.length ? (
         <div>

@@ -16,15 +16,15 @@ const SideBar: React.FC<SideBarProps> = ({ isSideBarOpen, setIsSideBarOpen }) =>
   const sideBarContent = [
     {
       id: 0,
-      path: "dashboard",
-      label: "Dashboard",
-      icons: <House size={19} />,
+      path: "home",
+      label: "Home",
+      icons: <Layers size={19} />,
     },
     {
       id: 1,
-      path: "application",
-      label: "Applications",
-      icons: <Layers size={19} />,
+      path: "analytics",
+      label: "Analytics",
+      icons: <House size={19} />,
     },
     {
       id: 2,

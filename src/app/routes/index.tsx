@@ -12,9 +12,9 @@ const routeObj: RouteObject[] = [
     path: "/ApplyFlow",
     element: <HomePage />,
     children: [
-      { path: "application", element: <ViewApplication /> },
+      { path: "home", element: <ViewApplication /> },
       { path: "add-application", element: <Application /> },
-      { path: "dashboard", element: <Dashboard /> },
+      { path: "analytics", element: <Dashboard /> },
       { path: "interview", element: <Interviews /> },
       { path: "reminder", element: <Reminder /> },
       { path: "settings", element: <Settings /> },
