@@ -2,7 +2,7 @@ import React from "react";
 import SectionHeader from "../applications/components/section-header";
 import InterwiewTable from "./components/interview-table";
 import ApplicationCard from "../applications/components/application-card";
-import { CalendarClock, CalendarDays, CircleCheck, Hourglass, Trophy } from "lucide-react";
+import { CalendarClock, CalendarDays, CircleCheck, Hourglass, Plus, Trophy } from "lucide-react";
 
 const Interviews: React.FC = () => {
   const interviewCardMetric = [
@@ -47,8 +47,12 @@ const Interviews: React.FC = () => {
       <section>
         <SectionHeader
           title="Interviews"
+          buttonClass="bg-secondary text-white hover:bg-blue-500 hover:text-white py-5"
           label="Manage your interview schedule and prepare for your next opportunity"
-        />
+        >
+          <Plus />
+          Add Application
+        </SectionHeader>
         <ApplicationCard
           applicationMetric={interviewCardMetric}
           parentClassName={"grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2 mt-3"}

@@ -3,7 +3,7 @@ import SectionHeader from "../applications/components/section-header";
 import ApplicationsOverTime from "../analytics/components/applications-over-time";
 import ApplicationStatusBreakdown from "../analytics/components/application-status-breakdown";
 import DashboardTable from "./components/dashboard-table";
-import { CalendarDays, CircleX, Layers, Trophy } from "lucide-react";
+import { CalendarDays, CircleX, Layers, Plus, Trophy } from "lucide-react";
 import ApplicationCard, { type ApplicationMetricType } from "../applications/components/application-card";
 
 import InterviewCard from "./components/interview-card";
@@ -42,7 +42,14 @@ const Dashboard: React.FC = () => {
   ];
   return (
     <main className="p-4 pt-5">
-      <SectionHeader title="Analytics" label="Track, manage, and analyze your job applications in one place." />
+      <SectionHeader
+        title="Analytics"
+        label="Track, manage, and analyze your job applications in one place."
+        buttonClass="bg-secondary text-white hover:bg-blue-500 hover:text-white py-5"
+      >
+        <Plus />
+        Add Application
+      </SectionHeader>
 
       <section className="mt-4">
         <ApplicationCard
