@@ -1,5 +1,5 @@
 import React from "react";
-import CreateApplication from "./create-application";
+import CreateApplication from "./Create-Application";
 import { BriefcaseBusiness, Check, ChevronRight } from "lucide-react";
 
 const Application: React.FC = () => {
@@ -19,9 +19,7 @@ const Application: React.FC = () => {
         </p>
 
         <h5 className="font-bold pt-3 text-3xl">Add Application</h5>
-        <p className="pt-1 text-sm">
-          Save a new job application and keep your job search organized
-        </p>
+        <p className="pt-1 text-sm">Save a new job application and keep your job search organized</p>
       </section>
 
       <main className="flex pe-4 flex-col-reverse xl:flex-row md:gap-3 md:pe-0">
@@ -32,9 +30,7 @@ const Application: React.FC = () => {
             <BriefcaseBusiness className="size-5 stroke-2 shrink-0" />
           </div>
 
-          <p className="font-medium mt-3 font-sans">
-            Tips for adding an application
-          </p>
+          <p className="font-medium mt-3 font-sans">Tips for adding an application</p>
 
           <hr className="mt-2 mb-2" />
 

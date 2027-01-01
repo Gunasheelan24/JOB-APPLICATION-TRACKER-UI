@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../components/ui/select";
-import { CalendarDays, Clock, Layers, ListTodo, CircleX, Trophy, SquareKanban, Table } from "lucide-react";
+import { CalendarDays, Clock, Layers, ListTodo, CircleX, Trophy, SquareKanban, Table, Plus } from "lucide-react";
 import type { searchApplicationType } from "../schemas/application.schema";
 import type { ApplicationFormValues } from "../types/Index";
 
@@ -193,7 +193,14 @@ const ViewApplication: React.FC = () => {
   ];
   return (
     <main className="flex-1 min-h-0 overflow-auto p-4 pt-5">
-      <SectionHeader title="APPLICATIONS" label="Track and manage all your job application in one place" />
+      <SectionHeader
+        title="Home"
+        buttonClass="bg-secondary text-white hover:bg-blue-500 hover:text-white py-5"
+        label="Track and manage all your job application in one place"
+      >
+        <Plus />
+        Add Application
+      </SectionHeader>
 
       {!applicationsTableData.length ? (
         <div>
